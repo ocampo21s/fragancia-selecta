@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Perfumes para caballero - Fragancia Selecta</title>
+
+    <link rel="stylesheet" href="css/estilos.css">
+    <link rel="stylesheet" href="css/estilos_caballeros.css">
+</head>
+<body>
+
+    <header class="encabezado">
+        <a href="index.html">
+            <img src="assets/image.png" alt="Logo de Fragancia selecta" class="logo-img">
+
+            <div class="nombre-logo">
+                <div class="fragancia selecta">Fragancia selecta</div>
+                <div class="calidad">Calidad</div>
+                <div class="garantizada">garantizada</div>
+            </div>
+        </a>
+
+        <form class="buscador" onsubmit="event.preventDefault()">
+            <input type="search" id="input-busqueda" placeholder="Buscar perfumes, marcas, promos...">
+            <button type="submit">⌕</button>
+        </form>
+
+        <a href="index.html" class="enlace-header">♧ Tienda</a>
+        <a href="#" class="pagos">▤ &nbsp; Pagos en línea →</a>
+        <a href="#" class="idioma">◎ &nbsp; ES ⌄</a>
+    </header>
+
+<nav>
+    <a href="index.html">Inicio</a>
+    <a href="damas.html">Dama</a>
+    <a href="contacto.html">Contacto</a>
+   </nav>
+
+    <section class="titulo-seccion">
+        <h1>Perfumes para caballero</h1>
+        <p>Fragancias masculinas seleccionadas con carácter y elegancia</p>
+    </section>
+
+    <main id="contenedor-perfumes" class="catalogo-grid"></main>
+
+   <script>
+    // Cuando publiques la API, cambia la segunda dirección por la tuya (con https)
+    const esLocal = ['localhost', '127.0.0.1', ''].includes(window.location.hostname);
+    const API_URL = esLocal
+        ? 'http://127.0.0.1:8000'
+        : 'https://TU-API.onrender.com';
+
+    const contenedor = document.getElementById('contenedor-perfumes');
+    const inputBusqueda = document.getElementById('input-busqueda');
+    let catalogo = [];
+
+    async function obtenerDatos() {
+        contenedor.innerHTML = '<p>Cargando perfumes...</p>';
+        try {
+            const response = await fetch(`${API_URL}/perfumes/`);
+            if (!response.ok) {
+                throw new Error(`Error HTTP: ${response.status}`);
+            }
+            catalogo = await response.json();
+            filtrar();
+        } catch (error) {
+            console.error('Fallo en la petición:', error);
+            contenedor.innerHTML = '<p>No se pudieron cargar los perfumes. Intenta más tarde.</p>';
+        }
+    }
+
+    function renderizarPerfumes(data) {
+        contenedor.innerHTML = '';
+
+        if (data.length === 0) {
+            contenedor.innerHTML = '<p>No se encontraron perfumes.</p>';
+            return;
+        }
+
+        data.forEach(item => {
+            const tarjeta = document.createElement('article');
+            tarjeta.classList.add('perfume');
+
+            tarjeta.innerHTML = `
+                <div class="perfume-espacio-img" data-id="${item.id}">
+                    <img src="${item.src}" alt="${item.nombre}">
+                </div>
+                <div class="perfume-info">
+                    <div class="perfume-cabecera">
+                        <h3>${item.nombre}</h3>
+                        <span class="precio">$${Number(item.precio).toLocaleString('es-CO')}</span>
+                    </div>
+                    <p class="familia">${item.familia_olfativa}</p>
+                </div>
+            `;
+
+            contenedor.appendChild(tarjeta);
+        });
+    }
+
+    function filtrar() {
+        const texto = inputBusqueda.value.trim().toLowerCase();
+        renderizarPerfumes(catalogo.filter(p =>
+            p.nombre.toLowerCase().includes(texto) ||
+            p.marca.toLowerCase().includes(texto) ||
+            p.familia_olfativa.toLowerCase().includes(texto)
+        ));
+    }
+
+    inputBusqueda.addEventListener('input', filtrar);
+
+    obtenerDatos();
+</script>
+</body>
+</html>
