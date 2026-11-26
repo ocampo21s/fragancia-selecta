@@ -1,0 +1,501 @@
+/* Reset básico y tipografía */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+body {
+    background-image: url('../assets/fondo.jpg');
+    background-size: cover;
+    
+}
+
+/* --- ESTILOS DEL ENCABEZADO --- */
+.encabezado {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 15px 40px;
+    background-color: #ffffff;
+    border-bottom: 1px solid #eaeaea;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.03);
+    flex-wrap: wrap;
+    gap: 20px;
+}
+
+/* Contenedor del Logo e Identidad */
+.encabezado > a:first-child {
+    display: flex;
+    align-items: center;
+    text-decoration: none;
+    color: inherit;
+    gap: 12px;
+}
+
+.logo-img {
+    height: 48px;
+    width: auto;
+    object-fit: contain;
+}
+
+.nombre-logo {
+    display: flex;
+    flex-direction: column;
+    line-height: 1.1;
+}
+
+.fragancia.selecta {
+    font-size: 14px;
+    font-weight: 700;
+    letter-spacing: 1.2px;
+    text-transform: uppercase;
+    color: #1a1a1a;
+}
+        nav {
+            background-color: transparent;
+            color: rgb(214, 218, 29);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 120px;
+            min-height: 55px;
+            flex-wrap: wrap;
+            font-size: 15px;
+            font-weight: bold;
+            nav a {
+                text-decoration: none;
+                color: #333333;
+                transition: color 0.2s ease;
+            }
+            nav a:hover {
+                color: #59c57d;
+            }
+        }
+
+.calidad {
+    font-size: 11px;
+    color: #666666;
+    text-transform: lowercase;
+}
+
+.pereira {
+    font-size: 10px;
+    color: #888888;
+    letter-spacing: 0.8px;
+    text-transform: uppercase;
+}
+
+/* Buscador */
+.buscador {
+    display: flex;
+    align-items: center;
+    background-color: #f4f4f4;
+    border-radius: 30px;
+    padding: 8px 18px;
+    width: 320px;
+    border: 1px solid transparent;
+    transition: all 0.3s ease;
+}
+
+.buscador:focus-within {
+    background-color: #ffffff;
+    border-color: #c5a059;
+    box-shadow: 0 0 0 3px rgba(197, 160, 89, 0.12);
+}
+
+.buscador input {
+    border: none;
+    background: transparent;
+    outline: none;
+    width: 100%;
+    font-size: 13px;
+    color: #333333;
+}
+
+.buscador input::placeholder {
+    color: #999999;
+}
+
+.buscador button {
+    border: none;
+    background: transparent;
+    cursor: pointer;
+    font-size: 18px;
+    color: #666666;
+    padding-left: 8px;
+    transition: color 0.2s;
+}
+
+.buscador button:hover {
+    color: #c5a059;
+}
+
+/* Enlaces del header */
+.enlace-header, .pagos, .idioma {
+    text-decoration: none;
+    color: #333333;
+    font-size: 13px;
+    font-weight: 500;
+    transition: color 0.2s ease;
+}
+
+.enlace-header:hover, .idioma:hover {
+    color: #c5a059;
+}
+
+/* Botón de Pagos */
+.pagos {
+    background-color: #fcf9f2;
+    padding: 9px 16px;
+    border-radius: 6px;
+    border: 1px solid #e6dec9;
+    color: #6c5423;
+    font-weight: 600;
+    display: inline-flex;
+    align-items: center;
+    transition: all 0.2s ease;
+}
+
+.pagos:hover {
+    background-color: #f7f1e3;
+    border-color: #c5a059;
+}
+
+/* Selector de Idioma */
+.idioma {
+    font-weight: 600;
+    color: #555555;
+}
+
+/* --- DISEÑO RESPONSIVO (MÓVILES) --- */
+@media (max-width: 900px) {
+    .encabezado {
+        justify-content: center;
+        padding: 15px;
+    }
+    
+    .buscador {
+        order: 4;
+        width: 100%;
+    }
+}
+nav a {
+    text-decoration: none;
+    color: #333333;
+    transition: color 0.2s ease;
+}
+.hero-centrado {
+    display: block;
+    min-height: 0;
+    padding: 20px 40px;
+}
+
+.hero-texto {
+    width: 390px;
+    max-width: 100%;
+    height: auto;
+    overflow: visible;
+    padding: 24px;
+    background-color: rgba(255, 255, 255, 0.88);
+    border-radius: 18px;
+    box-shadow: 0 8px 25px rgba(70, 50, 20, 0.12);
+    color: #352817;
+    text-align: left;
+}
+
+.hero-texto h1 {
+    margin-bottom: 16px;
+    font-family: Georgia, serif;
+    font-size: 18px;
+    line-height: 1.45;
+}
+
+.hero-texto p {
+    color: #5b5144;
+    font-size: 15px;
+    line-height: 1.6;
+}
+
+@media (max-width: 600px) {
+    .hero-centrado {
+        padding: 20px;
+    }
+
+    .hero-texto {
+        width: 100%;
+        height: auto;
+        max-height: 430px;
+        padding: 24px;
+    }
+
+    .hero-texto h1 {
+        font-size: 21px;
+    }
+}
+/* inicio */
+body.inicio-page {
+  margin: 0;
+  background: #fff;
+  color: #292821;
+  font-family: Arial, sans-serif;
+}
+
+.inicio-page * {
+  box-sizing: border-box;
+}
+
+.inicio-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  padding: 14px 5%;
+  border-bottom: 1px solid #e9e5da;
+  background: #fff;
+}
+
+.inicio-marca {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  color: #292821;
+  text-decoration: none;
+}
+
+.inicio-marca img {
+  width: 52px;
+  height: 52px;
+  object-fit: contain;
+}
+
+.inicio-marca span,
+.inicio-footer div {
+  display: flex;
+  flex-direction: column;
+}
+
+.inicio-marca strong {
+  font: 24px Georgia, serif;
+}
+
+.inicio-marca small,
+.inicio-footer small {
+  margin-top: 4px;
+  color: #856719;
+  font-size: 9px;
+  letter-spacing: 2px;
+}
+
+.inicio-nav {
+  display: flex;
+  gap: 26px;
+}
+
+.inicio-nav a {
+  color: #292821;
+  font-size: 11px;
+  font-weight: bold;
+  letter-spacing: 1px;
+  text-decoration: none;
+  text-transform: uppercase;
+}
+
+.inicio-nav a:hover,
+.inicio-enlace:hover {
+  color: #b08a31;
+}
+
+.inicio-whatsapp {
+  padding: 11px 16px;
+  border: 1px solid #e7dcc0;
+  color: #856719;
+  font-size: 12px;
+  text-decoration: none;
+}
+
+.inicio-hero {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-items: center;
+  gap: 40px;
+  max-width: 1200px;
+  min-height: 590px;
+  margin: auto;
+  padding: 55px 5%;
+}
+
+.inicio-etiqueta {
+  color: #856719;
+  font-size: 10px;
+  font-weight: bold;
+  letter-spacing: 3px;
+}
+
+.inicio-texto h1 {
+  margin: 22px 0;
+  font: 68px/1 Georgia, serif;
+}
+
+.inicio-texto h1 em {
+  color: #b08a31;
+  font-weight: normal;
+}
+
+.inicio-texto p,
+.inicio-promesa p {
+  color: #77756e;
+  font-size: 14px;
+  line-height: 1.7;
+}
+
+.inicio-botones {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+  margin-top: 28px;
+}
+
+.inicio-boton {
+  display: inline-block;
+  padding: 15px 20px;
+  background: #b08a31;
+  color: #fff;
+  font-size: 12px;
+  font-weight: bold;
+  text-decoration: none;
+}
+
+.inicio-boton:hover {
+  background: #856719;
+}
+
+.inicio-enlace {
+  color: #856719;
+  font-size: 12px;
+  text-decoration: none;
+}
+
+.inicio-foto {
+  height: 390px;
+}
+
+.inicio-foto img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.inicio-colecciones {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 14px;
+  max-width: 1100px;
+  margin: 10px auto 70px;
+  padding: 0 24px;
+}
+
+.inicio-colecciones a {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  min-height: 90px;
+  padding: 18px;
+  border: 1px solid #e9e5da;
+  background: #f8f6f0;
+  color: #292821;
+  text-decoration: none;
+}
+
+.inicio-colecciones span {
+  color: #b08a31;
+  font-size: 11px;
+}
+
+.inicio-colecciones strong {
+  flex: 1;
+  font: 21px Georgia, serif;
+}
+
+.inicio-colecciones b {
+  color: #856719;
+}
+
+.inicio-promesa {
+  padding: 85px 20px;
+  background: #f8f6f0;
+  text-align: center;
+}
+
+.inicio-promesa h2 {
+  margin: 18px 0;
+  font: 46px/1.1 Georgia, serif;
+}
+
+.inicio-promesa p {
+  margin-bottom: 28px;
+}
+
+.inicio-footer {
+  display: flex;
+  justify-content: space-between;
+  gap: 30px;
+  padding: 38px 7%;
+  border-top: 1px solid #e9e5da;
+}
+
+.inicio-footer strong {
+  font: 21px Georgia, serif;
+}
+
+.inicio-footer a {
+  margin-top: 8px;
+  color: #77756e;
+  font-size: 12px;
+  text-decoration: none;
+}
+
+@media (max-width: 760px) {
+  .inicio-header {
+    flex-wrap: wrap;
+  }
+
+  .inicio-nav {
+    order: 3;
+    flex-wrap: wrap;
+    gap: 14px;
+    width: 100%;
+  }
+
+  .inicio-whatsapp {
+    margin-left: auto;
+  }
+
+  .inicio-hero {
+    grid-template-columns: 1fr;
+    gap: 25px;
+    padding-top: 45px;
+  }
+
+  .inicio-texto h1 {
+    font-size: 50px;
+  }
+
+  .inicio-foto {
+    height: 280px;
+  }
+
+  .inicio-colecciones {
+    grid-template-columns: 1fr;
+    margin-bottom: 45px;
+  }
+
+  .inicio-promesa h2 {
+    font-size: 36px;
+  }
+
+  .inicio-footer {
+    flex-direction: column;
+  }
+}
